@@ -191,7 +191,7 @@ export const polishAndSplitPrompt = async (params) => {
   }
 
   try {
-    const CLOUD_API_URL = "https://data.tanshilong.com/api/ai/process";
+    const CLOUD_API_URL = "/api/promptfill/ai/process";
 
     const response = await smartFetch(CLOUD_API_URL, {
       method: 'POST',
