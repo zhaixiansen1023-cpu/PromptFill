@@ -360,7 +360,7 @@ export const TemplateEditor = React.memo(({
       className={`
         ${(mobileTab === 'editor') ? 'flex fixed inset-0 z-30 md:static md:bg-transparent' : 'hidden'}
         ${(mobileTab === 'editor') && isMobileDevice ? (isDarkMode ? 'bg-[#2A2928]' : 'bg-white') : ''}
-        md:flex flex-1 shrink-[1] md:min-w-[400px] flex-col h-full overflow-hidden relative
+        md:flex flex-[1_1_auto] min-w-0 flex-col h-full overflow-hidden relative
         md:rounded-3xl origin-left
       `}
     >
