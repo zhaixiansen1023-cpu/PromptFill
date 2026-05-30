@@ -66,7 +66,7 @@ export const TemplatesSidebar = React.memo(({
         className={`
         ${isMobile 
           ? `fixed top-20 bottom-32 left-4 z-[300] w-[85%] max-w-[320px] rounded-3xl transform transition-transform duration-500 ease-out shadow-2xl ${isTemplatesDrawerOpen ? 'translate-x-0' : '-translate-x-[120%]'}`
-          : 'relative md:flex flex-col shrink-[5] h-full w-[300px] overflow-hidden min-w-[200px]'
+          : 'relative md:flex flex-col shrink-[8] h-full basis-[clamp(170px,11vw,220px)] overflow-hidden min-w-[140px]'
         } 
         flex overflow-hidden
         ${!isMobile ? 'bg-transparent' : (isDarkMode ? 'bg-[#242120]/95' : 'bg-white/95')}

@@ -139,7 +139,7 @@ export const TagSidebar = ({
     >
       {/* 内层与 TemplatesSidebar/BanksSidebar 一致：圆角+背景，标题区从内层顶开始算 pt-4 */}
       <div
-        className="flex flex-col w-full h-full overflow-hidden"
+        className="flex flex-col w-full h-full min-h-0 overflow-hidden"
         style={sidebarContainerStyle}
       >
         {/* 顶部标题区：将原独立按钮栏并入筛选栏顶部 */}
@@ -173,9 +173,9 @@ export const TagSidebar = ({
         </div>
 
         {!isCollapsed && (
-          <>
-            {/* 库源筛选 - 固定顶部 */}
-            <div className="flex flex-col gap-3 flex-shrink-0 px-3">
+          <div className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden overscroll-contain custom-scrollbar px-3 pb-6">
+            {/* 库源筛选 */}
+            <div className="flex flex-col gap-3">
               <h3 className={`text-xs font-bold uppercase px-3 opacity-50 ${isDarkMode ? 'text-gray-400' : 'text-gray-500'}`}>
                 {language === 'cn' ? '库源' : 'Library'}
               </h3>
@@ -198,8 +198,8 @@ export const TagSidebar = ({
               </div>
             </div>
 
-            {/* 类型筛选 - 固定在库源下方 */}
-            <div className="flex flex-col gap-3 flex-shrink-0 mt-8 px-3">
+            {/* 类型筛选 */}
+            <div className="flex flex-col gap-3 mt-8">
               <h3 className={`text-xs font-bold uppercase px-3 opacity-50 ${isDarkMode ? 'text-gray-400' : 'text-gray-500'}`}>
                 {language === 'cn' ? '类型' : 'Type'}
               </h3>
@@ -223,7 +223,7 @@ export const TagSidebar = ({
             </div>
 
             {/* 标签筛选 - 可折叠，与库源/类型样式一致，三角在右侧 */}
-            <div className="flex flex-col gap-3 mt-8 min-h-0 flex-1 overflow-hidden px-3">
+            <div className="flex flex-col gap-3 mt-8">
               <button
                 type="button"
                 onClick={() => setTagsCollapsed((c) => !c)}
@@ -235,7 +235,7 @@ export const TagSidebar = ({
                 <ChevronDownIcon isOpen={!tagsCollapsed} size={14} className={`opacity-50 ${isDarkMode ? 'text-gray-400' : 'text-gray-500'}`} />
               </button>
               {!tagsCollapsed && (
-                <div className="flex flex-col gap-1 overflow-y-auto custom-scrollbar pb-4">
+                <div className="flex flex-col gap-1 pb-4">
                   <button
                     onClick={() => setSelectedTags('')}
                     className={getButtonClass(selectedTags === '')}
@@ -259,7 +259,7 @@ export const TagSidebar = ({
                 </div>
               )}
             </div>
-          </>
+          </div>
         )}
 
         <div className={`mt-auto flex-shrink-0 border-t ${isCollapsed ? 'px-3 py-3' : 'px-3 py-4'}`} style={{ borderColor: isDarkMode ? 'rgba(255,255,255,0.06)' : 'rgba(234,88,12,0.08)' }}>
